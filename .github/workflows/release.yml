@@ -61,6 +61,7 @@ jobs:
             arguments: '-PandroidTv=true'
     env:
       SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+      RELEASE_STORE_FILE: ${{ secrets.RELEASE_STORE_FILE }}
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       ADDON_CLIENT_SECRET: ${{ secrets.ADDON_CLIENT_SECRET }}
       RELEASE_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD || secrets.RELEASE_STORE_PASSWORD }}
@@ -109,6 +110,55 @@ jobs:
 
       - name: Grant Gradle execute permission
         run: chmod +x gradlew
+
+      - name: Validate release signing configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          resolve_property() {
+            local key="$1"
+            local value="${!key:-}"
+            if [[ -n "$value" ]]; then
+              printf '%s' "$value"
+              return
+            fi
+            for source in gradle.properties local.properties .env; do
+              if [[ -f "$source" ]]; then
+                value=$(sed -n "s/^[[:space:]]*${key}[[:space:]]*=[[:space:]]*//p" "$source" | head -n 1)
+                if [[ -n "$value" ]]; then
+                  printf '%s' "$value"
+                  return
+                fi
+              fi
+            done
+          }
+
+          store_file=$(resolve_property RELEASE_STORE_FILE)
+          store_password=$(resolve_property RELEASE_STORE_PASSWORD)
+          if [[ -z "$store_password" ]]; then
+            store_password=$(resolve_property KEY_STORE_PASSWORD)
+          fi
+
+          if [[ -n "${SIGNING_KEY:-}" ]]; then
+            if [[ -z "$store_password" ]]; then
+              echo "::error::SIGNING_KEY is set, but KEY_STORE_PASSWORD or RELEASE_STORE_PASSWORD is missing."
+              exit 1
+            fi
+            exit 0
+          fi
+
+          if [[ -n "$store_file" && -n "$store_password" ]]; then
+            exit 0
+          fi
+
+          if [[ -n "$store_file" ]]; then
+            echo "::error::A release keystore is configured at '$store_file', but it is missing or its password is missing."
+            exit 1
+          fi
+
+          echo "::error::No release signing key configured. Set repository secret SIGNING_KEY (base64 keystore) or set RELEASE_STORE_FILE plus RELEASE_STORE_PASSWORD."
+          exit 1
 
       - name: Build ${{ matrix.variant }} APK(s)
         env:
