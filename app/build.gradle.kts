@@ -267,10 +267,14 @@ android {
         versionName = "6.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        (project.findProperty("targetAbis") as? String)?.let { prop ->
-            ndk {
-                abiFilters.addAll(prop.split(",").map { it.trim() }.filter { it.isNotEmpty() })
-            }
+        val abis = (project.findProperty("targetAbis") as? String)
+            ?.split(",")
+            ?.map { it.trim() }
+            ?.filter { it.isNotEmpty() }
+            ?.takeIf { it.isNotEmpty() }
+            ?: listOf("arm64-v8a", "armeabi-v7a")
+        ndk {
+            abiFilters.addAll(abis)
         }
 
         externalNativeBuild {
