@@ -131,7 +131,7 @@
     <string name="settings_ios_theme">iOS theme</string>
     <string name="settings_ios_theme_sub">Glass switches and grouped controls</string>
     <string name="settings_lastwave_theme">WAVESYNX Signature Theme</string>
-    <string name="settings_lastwave_theme_sub">Minimalist Luxury • Pure White &amp; Deep Violet</string>
+    <string name="settings_lastwave_theme_sub">Midnight Blue, Silver &amp; Electric Blue Glassmorphism</string>
     <string name="settings_amoled">AMOLED Mode</string>
     <string name="settings_amoled_sub">Pure black background (Dark mode only)</string>
     <string name="settings_legacy_colors">Use legacy colours</string>
@@ -330,7 +330,7 @@
     <string name="settings_check_updates">Check for Updates</string>
     <string name="settings_source_code">Source Code</string>
     <string name="settings_desktop_app">Download Desktop App</string>
-    <string name="about_made_by">WAVESYNX • Built on LastWave Open Source</string>
+    <string name="about_made_by">WAVESYNX • Independent Music Platform</string>
 
     <!-- Common dialog buttons -->
     <string name="common_cancel">Cancel</string>
@@ -798,7 +798,7 @@
     <string name="menu_start_mix_short">Start a mix</string>
     <string name="menu_audio_details">Audio details</string>
     <string name="menu_cast_short">Cast</string>
-    <string name="settings_jam_title">LastWave Jam</string>
+    <string name="settings_jam_title">WAVESYNX Jam</string>
     <string name="settings_jam_sub">Listen together in real-time \u2022 Host or join with code</string>
 
     <!-- Playlists screen -->
@@ -1426,7 +1426,7 @@
     <string name="lyshare_mode_lyrics">Lyrics</string>
     <string name="lyshare_action_share">Share</string>
     <string name="lyshare_action_save">Save</string>
-    <string name="lyshare_saved_to_gallery">Saved to Pictures/LastWave</string>
+    <string name="lyshare_saved_to_gallery">Saved to Pictures/WAVESYNX</string>
     <string name="lyshare_save_failed">Couldn\'t save image</string>
     <string name="lyshare_share_failed">Couldn\'t share image</string>
     <string name="lyshare_button_cd">Share lyrics</string>
@@ -1441,14 +1441,14 @@
     <string name="lyshare_color_white">White</string>
     <string name="lyshare_color_black">Black</string>
     <string name="lyshare_color_accent">Accent</string>
-    <string name="lyshare_color_brand">LastWave Lime</string>
+    <string name="lyshare_color_brand">WAVESYNX Ice Blue</string>
     <string name="lyshare_max_clip_reached">A clip can be up to 1 minute long</string>
     <string name="lyshare_kind_card">Card</string>
     <string name="lyshare_kind_clip">Karaoke clip</string>
     <string name="lyshare_clip_title">Karaoke clip</string>
     <string name="lyshare_clip_sound">%1$s with sound</string>
     <string name="lyshare_clip_silent">%1$s, GIFs have no sound</string>
-    <string name="lyshare_saved_to_movies">Saved to Movies/LastWave</string>
+    <string name="lyshare_saved_to_movies">Saved to Movies/WAVESYNX</string>
     <string name="lyshare_clip_failed">Couldn\'t make the clip. Try again, or pick another background.</string>
     <string name="lyshare_making">%1$d%% · tap to stop</string>
     <string name="lyshare_format_video">Video</string>
@@ -1502,7 +1502,7 @@
     <string name="lyshare_size">Size</string>
     <string name="lyshare_show_cover">Cover</string>
     <string name="lyshare_show_title">Song and artist</string>
-    <string name="lyshare_show_logo">LastWave logo</string>
+    <string name="lyshare_show_logo">WAVESYNX logo</string>
     <string name="lyshare_classic_note">Song and Lyrics cards only change their colour. Pick another style for more options.</string>
     <string name="lyshare_line_timed_note">These lyrics are timed by line, so each line lights up whole.</string>
     <string name="lyshare_accessibility_line_selected">Selected, line %1$d of %2$d</string>

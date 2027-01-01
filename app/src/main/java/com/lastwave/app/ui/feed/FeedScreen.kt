@@ -1715,9 +1715,9 @@ fun FeedScreen(
             ) {
             WavesynxHomeTopBar(
                 avatarUrl = state.avatarUrl,
-                onOpenProfile = onOpenSettings,
                 onOpenNotifications = onOpenNewReleases,
-                backdrop = if (useFeedGlass) feedBackdrop else null,
+                onOpenProfile = onOpenSettings,
+                backdrop = if (useFeedGlass && hasFeedContent) feedBackdrop else null,
             )
             // An active filter keeps its chips, or there would be no way back to the full Home.
             if (state.homeChips.isNotEmpty() && (HOME_CHIPS_SECTION !in hiddenSections || state.isChipActive)) {

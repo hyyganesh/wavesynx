@@ -1,8 +1,14 @@
 package com.lastwave.app.ui.feed
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,6 +40,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +48,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -61,82 +69,147 @@ import com.lastwave.app.ui.theme.WavesynxGlassSurface
 import com.lastwave.app.ui.theme.WavesynxWordmark
 
 /**
- * Minimalist Luxury Home top bar:
- * - Left: User profile avatar with subtle deep violet dot
- * - Center: WAVESYNX wordmark
- * - Right: Notification bell icon with subtle deep violet dot
+ * Exact WAVESYNX Top Navigation Bar layout:
+ * - TOP LEFT: Separate circular frosted-glass Notification button with electric-blue badge
+ * - CENTER: Independent horizontally centered WAVESYNX wordmark (Silver + Electric Blue)
+ * - TOP RIGHT: Separate circular glossy Profile icon with reflective glass border & custom photo
  */
 @Composable
 fun WavesynxHomeTopBar(
     avatarUrl: String?,
-    onOpenProfile: () -> Unit,
+    unreadNotifications: Int = 1,
     onOpenNotifications: () -> Unit,
+    onOpenProfile: () -> Unit,
     backdrop: LayerBackdrop? = null,
     modifier: Modifier = Modifier,
 ) {
-    WavesynxGlassSurface(
+    val notifInteraction = remember { MutableInteractionSource() }
+    val notifPressed by notifInteraction.collectIsPressedAsState()
+    val notifScale by animateFloatAsState(
+        targetValue = if (notifPressed) 0.90f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "notifScale",
+    )
+
+    val profileInteraction = remember { MutableInteractionSource() }
+    val profilePressed by profileInteraction.collectIsPressedAsState()
+    val profileScale by animateFloatAsState(
+        targetValue = if (profilePressed) 0.90f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "profileScale",
+    )
+
+    Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
-        shape = RoundedCornerShape(28.dp),
-        backdrop = backdrop,
-        preset = LiquidGlassPreset.Header,
-        elevation = 4.dp,
-        tintAlpha = 0.86f,
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
+            .padding(horizontal = 16.dp, vertical = 10.dp)
+            .height(52.dp),
     ) {
-        Row(
+        // < TOP LEFT > NOTIFICATION (separate circular glass element)
+        WavesynxGlassSurface(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(54.dp)
-                .padding(horizontal = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
+                .align(Alignment.CenterStart)
+                .size(46.dp)
+                .graphicsLayer {
+                    scaleX = notifScale
+                    scaleY = notifScale
+                }
+                .clickable(
+                    interactionSource = notifInteraction,
+                    indication = null,
+                    onClick = onOpenNotifications,
+                ),
+            shape = CircleShape,
+            backdrop = backdrop,
+            preset = LiquidGlassPreset.Header,
+            elevation = 8.dp,
+            tintAlpha = 0.78f,
         ) {
-            Box(
+            Icon(
+                imageVector = Icons.Rounded.Notifications,
+                contentDescription = "Notifications",
+                tint = Color(0xFFEDF5FF),
                 modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .clickable(onClick = onOpenProfile),
-                contentAlignment = Alignment.Center,
-            ) {
-                ProfileAvatar(avatarUrl = avatarUrl, modifier = Modifier.size(36.dp))
+                    .size(21.dp)
+                    .align(Alignment.Center),
+            )
+            if (unreadNotifications > 0) {
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .offset(x = (-1).dp, y = 1.dp)
-                        .size(9.dp)
+                        .offset(x = (-6).dp, y = 6.dp)
+                        .size(10.dp)
                         .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primary)
-                        .border(1.5.dp, MaterialTheme.colorScheme.surface, CircleShape),
+                        .background(Color(0xFF5CA9FF))
+                        .border(1.5.dp, Color(0xFF061326), CircleShape),
                 )
             }
+        }
 
-            WavesynxWordmark(fontSize = 19)
+        // < CENTER > WAVESYNX (independent exact horizontal center)
+        WavesynxWordmark(
+            fontSize = 19,
+            color = Color(0xFF5CA9FF),
+            modifier = Modifier.align(Alignment.Center),
+        )
 
+        // < TOP RIGHT > GLOSSY USER PROFILE (separate circular reflective glass element)
+        WavesynxGlassSurface(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .size(46.dp)
+                .graphicsLayer {
+                    scaleX = profileScale
+                    scaleY = profileScale
+                }
+                .clickable(
+                    interactionSource = profileInteraction,
+                    indication = null,
+                    onClick = onOpenProfile,
+                ),
+            shape = CircleShape,
+            backdrop = backdrop,
+            preset = LiquidGlassPreset.Header,
+            elevation = 10.dp,
+            tintAlpha = 0.82f,
+        ) {
+            Crossfade(
+                targetState = avatarUrl,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(3.dp)
+                    .clip(CircleShape),
+                label = "profileAvatarFade",
+            ) { url ->
+                ProfileAvatar(
+                    avatarUrl = url,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+            // Glossy top-arc reflective highlight
             Box(
                 modifier = Modifier
-                    .size(40.dp)
+                    .fillMaxSize()
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainer)
-                    .clickable(onClick = onOpenNotifications),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Notifications,
-                    contentDescription = stringResource(R.string.nav_feed),
-                    tint = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.size(20.dp),
-                )
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .offset(x = (-7).dp, y = 7.dp)
-                        .size(7.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primary),
-                )
-            }
+                    .background(
+                        Brush.verticalGradient(
+                            0f to Color.White.copy(alpha = 0.28f),
+                            0.42f to Color.Transparent,
+                            1f to Color(0xFF5CA9FF).copy(alpha = 0.14f),
+                        ),
+                    )
+                    .border(
+                        width = 1.dp,
+                        brush = Brush.verticalGradient(
+                            listOf(
+                                Color.White.copy(alpha = 0.65f),
+                                Color(0xFF5CA9FF).copy(alpha = 0.35f),
+                            ),
+                        ),
+                        shape = CircleShape,
+                    ),
+            )
         }
     }
 }

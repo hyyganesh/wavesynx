@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- WAVESYNX Minimalist Luxury pure white background (#FFFFFF) so the splash screen
-         matches the app's bright frosted-glass canvas without any flash. -->
-    <color name="splash_background">#FFFFFFFF</color>
+    <!-- WAVESYNX Midnight Navy primary background (#061326) so the splash screen
+         matches the app's glassmorphism canvas without any flash. -->
+    <color name="splash_background">#FF061326</color>
 
-    <!-- WAVESYNX app icon palette: pure white / soft lavender with deep violet
-         frequency wave accents. -->
-    <color name="ic_launcher_background">#FFFFFFFF</color>
-    <color name="splash_logo_foreground">#FF3E2F84</color>
-    <color name="ic_launcher_background_desktop">#FFF5F5F7</color>
+    <!-- WAVESYNX app icon palette: Midnight Navy & Deep Blue with Ice Blue & Silver wave accents. -->
+    <color name="ic_launcher_background">#FF061326</color>
+    <color name="splash_logo_foreground">#FF5CA9FF</color>
+    <color name="ic_launcher_background_desktop">#FF091A31</color>
     <color name="ic_launcher_background_white">#FFFFFFFF</color>
-    <color name="ic_launcher_background_black">#FF111827</color>
-    <color name="splash_logo_foreground_desktop">#FF3E2F84</color>
-    <color name="splash_logo_foreground_white">#FF3E2F84</color>
-    <color name="splash_logo_foreground_black">#FFFFFFFF</color>
+    <color name="ic_launcher_background_black">#FF061326</color>
+    <color name="splash_logo_foreground_desktop">#FF5CA9FF</color>
+    <color name="splash_logo_foreground_white">#FF061326</color>
+    <color name="splash_logo_foreground_black">#FFEDF5FF</color>
 </resources>

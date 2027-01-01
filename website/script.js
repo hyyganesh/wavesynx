@@ -53,11 +53,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const downloadStatus = document.getElementById("downloadStatus");
   if (downloadBtn && downloadStatus) {
     downloadBtn.addEventListener("click", () => {
-      downloadStatus.textContent = "Starting WAVESYNX v6.0.0 APK download…";
+      downloadStatus.textContent = "Starting WAVESYNX v6.1.0 APK download…";
       setTimeout(() => {
         if (downloadStatus.textContent.includes("Starting")) {
           downloadStatus.innerHTML =
-            'If the download did not start automatically, <a href="https://github.com/hyyganesh/wavesynx/releases/download/v6.0.0-wavesynx/WAVESYNX-v6.0.0-debug.apk" style="color:#5ca9ff;text-decoration:underline;">use the direct release mirror</a>.';
+            'If the download did not start automatically, <a href="https://github.com/hyyganesh/wavesynx/releases/download/v6.1.0-wavesynx/WAVESYNX-v6.1.0-release.apk" style="color:#5ca9ff;text-decoration:underline;">use the direct release mirror</a>.';
         }
       }, 3500);
     });

@@ -18,10 +18,10 @@
             android:strokeWidth="4.5"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
-            android:strokeAlpha="0.65"
-            android:strokeColor="#FFA78BFA" />
+            android:strokeAlpha="0.68"
+            android:strokeColor="#FFC5D2DF" />
         <path
-            android:fillColor="@color/splash_logo_foreground"
+            android:fillColor="#FFEDF5FF"
             android:pathData="M54,48 A6,6 0 1 1 54,60 A6,6 0 1 1 54,48 Z" />
     </group>
 </vector>

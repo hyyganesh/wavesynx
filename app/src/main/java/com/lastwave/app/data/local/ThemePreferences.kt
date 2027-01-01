@@ -40,9 +40,9 @@ enum class ThemeMode(val storageValue: String) {
 }
 
 data class ThemePrefs(
-    val themeMode: ThemeMode = ThemeMode.LIGHT,
-    val accentColor: String = "#3E2F84",
-    val accentLight: String = "#A78BFA",
+    val themeMode: ThemeMode = ThemeMode.DARK,
+    val accentColor: String = "#5CA9FF",
+    val accentLight: String = "#C5D2DF",
     val accentMode: AccentMode = AccentMode.MANUAL,
     val amoled: Boolean = false,
     /** Translucent Liquid Glass chrome enabled by default for WAVESYNX. */
@@ -96,9 +96,9 @@ class ThemePreferences @Inject constructor(
         .recoverPreferences("ThemePreferences")
         .map { p ->
             ThemePrefs(
-                themeMode = p.readSafely(Keys.THEME_MODE)?.let { ThemeMode.fromStorage(it) } ?: ThemeMode.LIGHT,
-                accentColor = p.readSafely(Keys.ACCENT_COLOR) ?: "#3E2F84",
-                accentLight = p.readSafely(Keys.ACCENT_LIGHT) ?: "#A78BFA",
+                themeMode = p.readSafely(Keys.THEME_MODE)?.let { ThemeMode.fromStorage(it) } ?: ThemeMode.DARK,
+                accentColor = p.readSafely(Keys.ACCENT_COLOR) ?: "#5CA9FF",
+                accentLight = p.readSafely(Keys.ACCENT_LIGHT) ?: "#C5D2DF",
                 accentMode = p.readSafely(Keys.ACCENT_MODE)?.let { AccentMode.fromStorage(it) } ?: AccentMode.MANUAL,
                 amoled = p.readSafely(Keys.AMOLED) ?: false,
                 performanceMode = p.readSafely(Keys.PERFORMANCE_MODE) ?: false,

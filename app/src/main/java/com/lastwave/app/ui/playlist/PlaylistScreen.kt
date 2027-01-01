@@ -513,7 +513,8 @@ fun PlaylistScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(top = headerPadding.calculateTopPadding())
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                    .liquidGlassSource(backdrop),
             ) { libPage ->
                 if (libPage == 0) {
                     WavesynxAlbumsContent(
@@ -552,7 +553,6 @@ fun PlaylistScreen(
                                 top = if (backdrop != null) headerPadding.calculateTopPadding() else 0.dp,
                                 radius = 28.dp,
                             )
-                            .liquidGlassSource(backdrop)
                             .elasticEdges(),
                     ) {
                         if (hasHeroRow) {

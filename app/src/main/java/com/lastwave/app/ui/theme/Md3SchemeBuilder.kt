@@ -287,39 +287,40 @@ object Md3SchemeBuilder {
         buildLightScheme("#777777", liquidGlass)
 
     /**
-     * WAVESYNX Signature Dark Scheme: Deep Black (#08090D), Midnight Purple (#151323),
-     * Electric Blue (#5865FF), and Neon Violet (#A855F7).
+     * WAVESYNX Midnight Blue + Silver Glassmorphism Dark Scheme:
+     * Midnight Navy (#061326), Deep Blue (#091A31), Ice Blue (#5CA9FF), Silver (#C5D2DF),
+     * White (#EDF5FF) & Muted Silver (#9EAFC4).
      */
     fun buildLastWaveDarkScheme(
         amoled: Boolean,
         @Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false,
         useLegacyColors: Boolean = false,
     ): ColorScheme {
-        val electricBlue = Color(0xFF5865FF)
-        val neonViolet = Color(0xFFA855F7)
-        val deepBlack = Color(0xFF08090D)
-        val midnightPurple = Color(0xFF151323)
+        val iceBlue = Color(0xFF5CA9FF)
+        val silver = Color(0xFFC5D2DF)
+        val midnightNavy = Color(0xFF061326)
+        val deepBlue = Color(0xFF091A31)
 
-        val backgroundCol = if (amoled) Color.Black else deepBlack
-        val surfaceCol = if (amoled) Color.Black else deepBlack
-        val surfaceLowCol = if (amoled) Color.Black else Color(0xFF0E0F17)
-        val surfaceLowestCol = if (amoled) Color.Black else Color(0xFF050609)
+        val backgroundCol = if (amoled) Color.Black else midnightNavy
+        val surfaceCol = if (amoled) Color.Black else midnightNavy
+        val surfaceLowCol = if (amoled) Color.Black else Color(0xFF08162B)
+        val surfaceLowestCol = if (amoled) Color.Black else Color(0xFF040D1B)
 
         return darkColorScheme(
-            primary = electricBlue,
-            onPrimary = Color.White,
-            primaryContainer = Color(0xFF232B66),
-            onPrimaryContainer = Color(0xFFE0E4FF),
+            primary = iceBlue,
+            onPrimary = Color(0xFF041022),
+            primaryContainer = Color(0xFF12325C),
+            onPrimaryContainer = Color(0xFFDCEEFF),
 
-            secondary = neonViolet,
-            onSecondary = Color.White,
-            secondaryContainer = Color(0xFF3B1E5E),
-            onSecondaryContainer = Color(0xFFF3E8FF),
+            secondary = silver,
+            onSecondary = midnightNavy,
+            secondaryContainer = Color(0xFF18314E),
+            onSecondaryContainer = Color(0xFFEDF5FF),
 
-            tertiary = Color(0xFF38BDF8),
-            onTertiary = Color(0xFF001E2E),
-            tertiaryContainer = Color(0xFF14354A),
-            onTertiaryContainer = Color(0xFFC8ECFF),
+            tertiary = Color(0xFF8CC5FF),
+            onTertiary = Color(0xFF041022),
+            tertiaryContainer = Color(0xFF112947),
+            onTertiaryContainer = Color(0xFFE0F0FF),
 
             error = Color(0xFFFF6B81),
             errorContainer = Color(0xFF5E1624),
@@ -327,23 +328,23 @@ object Md3SchemeBuilder {
             onError = Color(0xFF3B000C),
 
             background = backgroundCol,
-            onBackground = Color(0xFFF8FAFC),
+            onBackground = Color(0xFFEDF5FF),
             surface = surfaceCol,
-            onSurface = Color(0xFFF8FAFC),
-            surfaceContainer = if (amoled) AmoledSurfaceContainer else midnightPurple,
-            surfaceContainerHigh = if (amoled) AmoledSurfaceContainerHigh else Color(0xFF1D1A30),
-            surfaceContainerHighest = if (amoled) AmoledSurfaceContainerHighest else Color(0xFF26223D),
+            onSurface = Color(0xFFEDF5FF),
+            surfaceContainer = if (amoled) AmoledSurfaceContainer else deepBlue,
+            surfaceContainerHigh = if (amoled) AmoledSurfaceContainerHigh else Color(0xFF0E2442),
+            surfaceContainerHighest = if (amoled) AmoledSurfaceContainerHighest else Color(0xFF143056),
             surfaceContainerLow = surfaceLowCol,
             surfaceContainerLowest = surfaceLowestCol,
-            surfaceVariant = if (amoled) AmoledSurfaceVariant else Color(0xFF1A172B),
-            onSurfaceVariant = Color(0xFFA1A1AA),
+            surfaceVariant = if (amoled) AmoledSurfaceVariant else Color(0xFF0F2544),
+            onSurfaceVariant = Color(0xFF9EAFC4),
 
-            outline = Color(0xFF33304A),
-            outlineVariant = Color(0xFF221F36),
+            outline = Color(0xFF28466E),
+            outlineVariant = Color(0xFF172E4D),
 
-            inverseSurface = Color(0xFFF8FAFC),
-            inverseOnSurface = deepBlack,
-            inversePrimary = Color(0xFF3F4CE0),
+            inverseSurface = Color(0xFFEDF5FF),
+            inverseOnSurface = midnightNavy,
+            inversePrimary = Color(0xFF2563EB),
             scrim = Color.Black,
         )
     }

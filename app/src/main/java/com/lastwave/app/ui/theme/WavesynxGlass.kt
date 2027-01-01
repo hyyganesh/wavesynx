@@ -74,8 +74,14 @@ fun WavesynxWordmark(
             fontSize = fontSize.sp,
             letterSpacing = 2.6.sp,
             fontWeight = FontWeight.ExtraBold,
+            brush = Brush.linearGradient(
+                listOf(
+                    Color(0xFFEDF5FF),
+                    Color(0xFFC5D2DF),
+                    color,
+                ),
+            ),
         ),
-        color = color,
         maxLines = 1,
     )
 }
@@ -95,9 +101,9 @@ fun WavesynxGlassSurface(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val isDark = LocalIsDarkTheme.current
-    val useGlass = LocalLiquidGlass.current && backdrop != null
+    val useGlass = LocalLiquidGlass.current && backdrop != null && isLiquidGlassBackdropSupported()
     val baseFill = if (isDark) {
-        Color(0xFF1A1926).copy(alpha = tintAlpha ?: 0.72f)
+        Color(0xFF091A31).copy(alpha = tintAlpha ?: 0.72f)
     } else {
         Color.White.copy(alpha = tintAlpha ?: 0.76f)
     }
