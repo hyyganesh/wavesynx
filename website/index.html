@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAVESYNX — YOUR MUSIC. YOUR WAVES. YOUR WORLD.</title>
+  <meta name="description" content="WAVESYNX is a clean, distraction-free Android music player with zero ads, offline music playback, local downloads, and user-controlled offline backup & restore." />
+  <meta property="og:title" content="WAVESYNX — Official Android Music Player" />
+  <meta property="og:description" content="Zero ads. Offline freedom. Your own music space. YOUR MUSIC. YOUR WAVES. YOUR WORLD." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wavesynx.com" />
+  <link rel="canonical" href="https://wavesynx.com" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Floating Glassmorphism Navigation Bar -->
+  <header class="nav-wrap">
+    <nav class="navbar glass" aria-label="Primary Navigation">
+      <a href="#home" class="brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#091A31"/>
+          <path d="M10 32 C16 14, 24 14, 29 32 C34 50, 41 50, 46 32 C49 20, 53 22, 56 32" fill="none" stroke="#5CA9FF" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 32 C19 42, 24 42, 29 32 C34 22, 40 22, 45 32 C48 39, 51 38, 54 32" fill="none" stroke="#C5D2DF" stroke-opacity="0.65" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="32" r="3.4" fill="#EDF5FF"/>
+        </svg>
+        <span>WAVESYNX</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#backup">Offline Backup</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#download">Download App</a></li>
+      </ul>
+
+      <a href="#download" class="nav-cta nav-cta-desktop">Download App</a>
+
+      <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <div id="mobileMenu" class="mobile-menu glass" role="dialog" aria-label="Mobile Navigation">
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#backup">Offline Backup</a>
+    <a href="#faq">FAQ</a>
+    <a href="#download">Download App</a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Android Music Platform • v6.0.0</span>
+          <h1>YOUR MUSIC.<br />YOUR WAVES.<br />YOUR WORLD.</h1>
+          <p class="hero-desc">
+            Experience music your way. Discover a clean, beautiful and distraction-free music player designed around your personal music collection.
+          </p>
+          <div class="hero-actions">
+            <a href="#download" class="btn-primary">DOWNLOAD WAVESYNX</a>
+            <a href="#features" class="btn-secondary">EXPLORE FEATURES</a>
+          </div>
+        </div>
+
+        <div class="phone-stage reveal">
+          <div class="phone-glow" aria-hidden="true"></div>
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div>
+                <div class="phone-notch"></div>
+                <div class="app-topbar">
+                  <div class="app-avatar"></div>
+                  <div class="app-wordmark">WAVESYNX</div>
+                  <div class="app-bell" aria-hidden="true">🔔</div>
+                </div>
+                <div class="app-label">EXCLUSIVE PLAYLIST</div>
+                <div class="app-hero-card">
+                  <strong>Best Frequency Mix</strong>
+                  <span>Curated listening space with zero interruptions</span>
+                </div>
+                <div class="app-label" style="color:#3e2f84;">BLAST TODAY</div>
+                <div class="app-blast-row">
+                  <div class="app-blast-card">
+                    <div class="app-blast-circle"></div>
+                    <b>Midnight Waves</b>
+                    <small>Featured Mix</small>
+                  </div>
+                  <div class="app-blast-card">
+                    <div class="app-blast-circle" style="background:linear-gradient(135deg,#a78bfa,#3e2f84);"></div>
+                    <b>Pure Focus</b>
+                    <small>Offline Ready</small>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="app-mini-player">
+                  <div class="app-mini-left">
+                    <div class="app-mini-art"></div>
+                    <div>
+                      <b style="display:block;font-size:0.72rem;">Signal Horizon</b>
+                      <small style="color:#6b7280;font-size:0.62rem;">WAVESYNX Audio</small>
+                    </div>
+                  </div>
+                  <span style="font-size:0.85rem;font-weight:700;color:#3e2f84;">▶</span>
+                </div>
+                <div class="app-dock-3part">
+                  <div class="dock-circle" style="color:#3e2f84;">⌂</div>
+                  <div class="dock-capsule">
+                    <span>☰</span>
+                    <span style="width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,0.12);">+</span>
+                    <span>◆</span>
+                  </div>
+                  <div class="dock-circle">⌕</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About WAVESYNX -->
+    <section id="about">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Philosophy</span>
+          <h2 class="section-title">MUSIC SHOULD FEEL LIKE YOUR SPACE.</h2>
+          <p class="section-sub">
+            Built for listeners who value clarity, ownership, and uninterrupted sound over noisy feeds and intrusive ads.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="card glass reveal">
+            <div class="card-icon">♪</div>
+            <h3>Personal Music Experience</h3>
+            <p>Tailored around your saved albums, custom playlists, and local audio files.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">✦</div>
+            <h3>Clean &amp; Intuitive Interface</h3>
+            <p>Thoughtful spacing, legible typography, and frosted glass navigation that stays out of your way.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">◎</div>
+            <h3>Distraction-Free Listening</h3>
+            <p>No pop-ups, no ad breaks, and no visual clutter while you are immersed in a track.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">☷</div>
+            <h3>Easy Music Organisation</h3>
+            <p>Switch seamlessly between Albums and Playlists with instant local filtering and sorting.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">▶</div>
+            <h3>Beautiful Playback Experience</h3>
+            <p>Smooth transitions from mini-player to full-screen player, synchronized lyrics, and DSP controls.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Capabilities</span>
+          <h2 class="section-title">Engineered for Pure Listening.</h2>
+          <p class="section-sub">
+            Every feature in WAVESYNX is designed to keep your music fast, organized, and accessible on your terms.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card glass reveal">
+            <div class="card-icon">⊘</div>
+            <h3>ZERO ADS</h3>
+            <p>No advertising interruptions during in-app music listening.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">✈</div>
+            <h3>OFFLINE MUSIC</h3>
+            <p>Enjoy supported music stored on your device without requiring an internet connection.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">↓</div>
+            <h3>MUSIC DOWNLOADS</h3>
+            <p>Keep supported music available locally with real-time download progress and management.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">⛁</div>
+            <h3>OFFLINE BACKUP</h3>
+            <p>Keep a separate backup of supported music metadata, playlists, and library settings.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">♬</div>
+            <h3>PLAYLIST MANAGEMENT</h3>
+            <p>Organise music according to moods and preferences with custom covers and sorting.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">◈</div>
+            <h3>PREMIUM MUSIC PLAYER</h3>
+            <p>Beautiful music controls, queue management, lyrics, and smooth background playback.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">▤</div>
+            <h3>PERSONAL MUSIC LIBRARY</h3>
+            <p>Keep your music collection organised across liked songs, albums, and local files.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="card-icon">❖</div>
+            <h3>GLASSMORPHISM UI</h3>
+            <p>Elegant frosted glass surfaces, soft lighting, and fluid spring-driven interactions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero Advertisements Section -->
+    <section id="zero-ads">
+      <div class="container">
+        <div class="zero-ads-box glass reveal">
+          <span class="eyebrow">Zero Interruptions</span>
+          <h2 class="section-title">JUST MUSIC. NOTHING ELSE.</h2>
+          <p class="section-sub" style="margin-inline:auto;">
+            No unnecessary interruptions. No advertising breaks. Just your favourite music and your moments.
+          </p>
+          <div class="wave-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offline Backup Section -->
+    <section id="backup">
+      <div class="container">
+        <div class="backup-grid">
+          <div class="reveal">
+            <span class="eyebrow">Offline Protection</span>
+            <h2 class="section-title">YOUR MUSIC. BACKED UP.</h2>
+            <p class="section-sub">
+              Export and restore your personal library data safely using user-controlled local storage—without relying on automatic cloud sync.
+            </p>
+            <ul class="backup-list">
+              <li>Export playlists, favourites, album metadata, and app settings to JSON</li>
+              <li>Manage backup files directly in your chosen device storage</li>
+              <li>Restore supported backup data cleanly when switching Android devices</li>
+              <li>Separate from offline music downloads for clear, predictable storage</li>
+            </ul>
+          </div>
+
+          <div class="backup-flow-card glass reveal">
+            <div style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-silver);font-weight:700;">
+              User-Controlled Backup Flow
+            </div>
+            <div class="flow-steps">
+              <div class="flow-node">
+                <strong>MUSIC LIBRARY</strong>
+                <span>Playlists &amp; Likes</span>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">
+                <strong>BACKUP</strong>
+                <span>Local JSON File</span>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">
+                <strong>RESTORE</strong>
+                <span>Any Device</span>
+              </div>
+            </div>
+            <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">
+              Backups stay entirely under your control. You choose when to export and where to store your file.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Preview Section -->
+    <section id="preview">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Interface Preview</span>
+          <h2 class="section-title">Designed for Every Moment.</h2>
+          <p class="section-sub">
+            Explore the core surfaces of WAVESYNX v6.0.0 across discovery, library, playback, downloads, and offline backup.
+          </p>
+        </div>
+
+        <div class="preview-grid">
+          <div class="preview-card glass reveal">
+            <div class="preview-mini-phone">
+              <span class="preview-pill">Home Screen</span>
+              <div>
+                <strong style="display:block;margin-bottom:4px;">WAVESYNX Discovery</strong>
+                <small style="color:var(--text-muted);">Exclusive Playlist, Blast Today, and Playlist of the Day carousels.</small>
+              </div>
+            </div>
+            <strong>Home Screen</strong>
+          </div>
+          <div class="preview-card glass reveal">
+            <div class="preview-mini-phone">
+              <span class="preview-pill">Music Library</span>
+              <div>
+                <strong style="display:block;margin-bottom:4px;">Albums | Playlists</strong>
+                <small style="color:var(--text-muted);">Interactive Liquid Glass segmented selector with 3-column album grid.</small>
+              </div>
+            </div>
+            <strong>Music Library</strong>
+          </div>
+          <div class="preview-card glass reveal">
+            <div class="preview-mini-phone">
+              <span class="preview-pill">Playlist Screen</span>
+              <div>
+                <strong style="display:block;margin-bottom:4px;">Custom Collections</strong>
+                <small style="color:var(--text-muted);">Create, sort, pin, and export playlists in M3U8 or CSV.</small>
+              </div>
+            </div>
+            <strong>Playlist Screen</strong>
+          </div>
+          <div class="preview-card glass reveal">
+            <div class="preview-mini-phone">
+              <span class="preview-pill">Music Player</span>
+              <div>
+                <strong style="display:block;margin-bottom:4px;">Immersive Playback</strong>
+                <small style="color:var(--text-muted);">Large artwork, waveform seekbar, queue, and synced lyrics.</small>
+              </div>
+            </div>
+            <strong>Music Player</strong>
+          </div>
+          <div class="preview-card glass reveal">
+            <div class="preview-mini-phone">
+              <span class="preview-pill">Downloads</span>
+              <div>
+                <strong style="display:block;margin-bottom:4px;">Liquid Progress Capsule</strong>
+                <small style="color:var(--text-muted);">Real-time download progress, pause/retry, and offline storage manager.</small>
+              </div>
+            </div>
+            <strong>Download Interface</strong>
+          </div>
+          <div class="preview-card glass reveal">
+            <div class="preview-mini-phone">
+              <span class="preview-pill">Offline Backup</span>
+              <div>
+                <strong style="display:block;margin-bottom:4px;">Backup &amp; Restore</strong>
+                <small style="color:var(--text-muted);">One-tap export and validated restore for your library and settings.</small>
+              </div>
+            </div>
+            <strong>Offline Backup</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download">
+      <div class="container">
+        <div class="download-card glass reveal">
+          <div>
+            <span class="eyebrow">Android Release</span>
+            <h2 class="section-title">MAKE ROOM FOR MORE MUSIC.</h2>
+            <p class="section-sub">
+              Install the official WAVESYNX Android APK directly on your device.
+            </p>
+
+            <div class="meta-grid">
+              <div class="meta-item">
+                <small>App Name</small>
+                <strong>WAVESYNX</strong>
+              </div>
+              <div class="meta-item">
+                <small>Version</small>
+                <strong>v6.0.0</strong>
+              </div>
+              <div class="meta-item">
+                <small>APK File Size</small>
+                <strong>172.6 MB</strong>
+              </div>
+              <div class="meta-item">
+                <small>Compatibility</small>
+                <strong>Android 10+ (API 29+)</strong>
+              </div>
+            </div>
+
+            <a id="directDownloadBtn" href="/downloads/wavesynx.apk" class="btn-primary">
+              DIRECT APK DOWNLOAD
+            </a>
+            <div id="downloadStatus" class="download-status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="install-box">
+            <strong style="font-size:1.05rem;">Release Notes &amp; Installation</strong>
+            <p style="margin:0.5rem 0 0;color:var(--text-muted);font-size:0.9rem;">
+              <strong>v6.0.0:</strong> Initial WAVESYNX release featuring the Minimalist Luxury UI, Three-Part Floating Liquid Glass Dock, Home Discovery, Albums/Playlists Segmented Selector, and Offline Backup.
+            </p>
+            <ol>
+              <li>Tap <strong>DIRECT APK DOWNLOAD</strong> to download <code>wavesynx.apk</code>.</li>
+              <li>Open the downloaded file from your browser or Files app.</li>
+              <li>Allow installation from your browser/file manager if prompted by Android.</li>
+              <li>Launch <strong>WAVESYNX</strong> and enjoy your music space.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item glass reveal">
+            <button class="faq-btn" aria-expanded="false">
+              <span>What is WAVESYNX?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              WAVESYNX is an independent Android music player focused on clean design, distraction-free playback, offline listening, and user-controlled library backup.
+            </div>
+          </div>
+
+          <div class="faq-item glass reveal">
+            <button class="faq-btn" aria-expanded="false">
+              <span>Is WAVESYNX free?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. WAVESYNX is free to download and use on Android without subscription paywalls or in-app advertising.
+            </div>
+          </div>
+
+          <div class="faq-item glass reveal">
+            <button class="faq-btn" aria-expanded="false">
+              <span>Does WAVESYNX contain advertisements?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              No. WAVESYNX has zero in-app advertisements and no ad-tracking banners.
+            </div>
+          </div>
+
+          <div class="faq-item glass reveal">
+            <button class="faq-btn" aria-expanded="false">
+              <span>Can I listen to music offline?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. You can play supported local audio files stored on your device as well as tracks you have downloaded for offline listening inside WAVESYNX.
+            </div>
+          </div>
+
+          <div class="faq-item glass reveal">
+            <button class="faq-btn" aria-expanded="false">
+              <span>How does offline backup work?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              WAVESYNX lets you export your playlists, favourites, album metadata, and settings into a local JSON backup file stored wherever you choose on your device.
+            </div>
+          </div>
+
+          <div class="faq-item glass reveal">
+            <button class="faq-btn" aria-expanded="false">
+              <span>Can I restore my backup?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. Open Settings → Backup &amp; Restore in WAVESYNX and select your exported backup JSON file to restore your saved playlists and preferences.
+            </div>
+          </div>
+
+          <div class="faq-item glass reveal">
+            <button class="faq-btn" aria-expanded="false">
+              <span>How do I download the APK?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Scroll to the Download section above and tap DIRECT APK DOWNLOAD to fetch the official WAVESYNX v6.0.0 APK.
+            </div>
+          </div>
+
+          <div class="faq-item glass reveal">
+            <button class="faq-btn" aria-expanded="false">
+              <span>How do I install WAVESYNX?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              After downloading the APK, tap it in your notification shade or Files app, grant permission to install unknown apps if prompted, and confirm Install.
+            </div>
+          </div>
+
+          <div class="faq-item glass reveal">
+            <button class="faq-btn" aria-expanded="false">
+              <span>Which Android versions are supported?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              WAVESYNX supports Android 10 (API 29) and newer devices.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:0.4rem;">WAVESYNX</div>
+        <div style="color:var(--text-muted);font-size:0.86rem;">YOUR MUSIC. YOUR WAVES. YOUR WORLD.</div>
+        <div style="color:var(--text-muted);font-size:0.8rem;margin-top:0.35rem;">© 2027 WAVESYNX. All rights reserved.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms and Conditions</a>
+        <a href="mailto:support@wavesynx.com">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
