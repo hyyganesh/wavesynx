@@ -228,6 +228,12 @@ data class MiscSettings(
     val appFont: AppFont = AppFont.GOOGLE_SANS_FLEX,
     /** "Use Bold Font": on draws every piece of text, lyrics included, in a heavier weight. */
     val useBoldFont: Boolean = false,
+    /** Font size multiplier across the app (0.85f .. 1.30f). */
+    val fontScale: Float = 1.0f,
+    /** Font weight preference (0 = Regular, 1 = Medium, 2 = SemiBold, 3 = Bold). */
+    val fontWeightLevel: Int = 0,
+    /** Display name of the imported custom .ttf/.otf font file, if any. */
+    val customFontName: String = "",
     /** Scrolling a tab shrinks the nav bar to an icon pill with the mini player docked beside it. Off keeps the classic bar. */
     val collapsingNavBar: Boolean = true,
     /** When true, the player attempts to resolve and stream lossless / Hi-Res audio
@@ -581,6 +587,9 @@ class SettingsPreferences @Inject constructor(
         val USE_CUSTOM_FONT = booleanPreferencesKey("lw_use_custom_font")
         val APP_FONT = stringPreferencesKey("lw_app_font")
         val USE_BOLD_FONT = booleanPreferencesKey("lw_use_bold_font")
+        val FONT_SCALE = floatPreferencesKey("lw_font_scale")
+        val FONT_WEIGHT_LEVEL = intPreferencesKey("lw_font_weight_level")
+        val CUSTOM_FONT_NAME = stringPreferencesKey("lw_custom_font_name")
         val COLLAPSING_NAV_BAR = booleanPreferencesKey("lw_collapsing_nav_bar")
         val PREFER_LOSSLESS_STREAMING = booleanPreferencesKey("lw_prefer_lossless_streaming")
         /** Legacy on/off toggle; read once to seed [HI_RES_START]. */
@@ -725,6 +734,9 @@ class SettingsPreferences @Inject constructor(
                 useCustomFont = resolvedAppFont != AppFont.SYSTEM,
                 appFont = resolvedAppFont,
                 useBoldFont = p.readSafely(Keys.USE_BOLD_FONT) ?: false,
+                fontScale = (p.readSafely(Keys.FONT_SCALE) ?: 1.0f).coerceIn(0.85f, 1.30f),
+                fontWeightLevel = (p.readSafely(Keys.FONT_WEIGHT_LEVEL) ?: 0).coerceIn(0, 3),
+                customFontName = p.readSafely(Keys.CUSTOM_FONT_NAME).orEmpty(),
                 collapsingNavBar = p.readSafely(Keys.COLLAPSING_NAV_BAR) ?: true,
                 preferLosslessStreaming = p.readSafely(Keys.PREFER_LOSSLESS_STREAMING) ?: true,
                 hiResStart = HiResStart.fromId(p.readSafely(Keys.HI_RES_START), p.readSafely(Keys.AUTO_UPGRADE_HI_RES)),
@@ -1070,7 +1082,36 @@ class SettingsPreferences @Inject constructor(
     }
 
     suspend fun setUseBoldFont(enabled: Boolean) {
-        dataStore.edit { it[Keys.USE_BOLD_FONT] = enabled }
+        dataStore.edit {
+            it[Keys.USE_BOLD_FONT] = enabled
+            it[Keys.FONT_WEIGHT_LEVEL] = if (enabled) 3 else 0
+        }
+    }
+
+    suspend fun setFontScale(scale: Float) {
+        dataStore.edit { it[Keys.FONT_SCALE] = scale.coerceIn(0.85f, 1.30f) }
+    }
+
+    suspend fun setFontWeightLevel(level: Int) {
+        val clamped = level.coerceIn(0, 3)
+        dataStore.edit {
+            it[Keys.FONT_WEIGHT_LEVEL] = clamped
+            it[Keys.USE_BOLD_FONT] = clamped >= 3
+        }
+    }
+
+    suspend fun setCustomFontName(name: String) {
+        dataStore.edit { it[Keys.CUSTOM_FONT_NAME] = name }
+    }
+
+    suspend fun resetTypography() {
+        dataStore.edit {
+            it[Keys.APP_FONT] = AppFont.GOOGLE_SANS_FLEX.id
+            it[Keys.USE_CUSTOM_FONT] = true
+            it[Keys.USE_BOLD_FONT] = false
+            it[Keys.FONT_SCALE] = 1.0f
+            it[Keys.FONT_WEIGHT_LEVEL] = 0
+        }
     }
 
     suspend fun setCollapsingNavBar(enabled: Boolean) {

@@ -1,10 +1,11 @@
 {
+  "framework": "nextjs",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     {
       "source": "/downloads/wavesynx.apk",
-      "destination": "https://github.com/hyyganesh/wavesynx/releases/download/v6.1.0-wavesynx/WAVESYNX-v6.1.0-release.apk",
+      "destination": "https://github.com/hyyganesh/wavesynx/releases/download/v6.2.0-wavesynx/WAVESYNX-v6.2.0-release.apk",
       "permanent": false
     }
   ],

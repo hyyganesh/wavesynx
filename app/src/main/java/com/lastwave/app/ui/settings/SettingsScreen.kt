@@ -438,6 +438,13 @@ enum class SettingsTab(
         subtitle = "Presets and custom color controls",
         icon = Icons.Rounded.Colorize,
     ),
+    TYPOGRAPHY(
+        titleRes = R.string.settings_typography_title,
+        subtitleRes = R.string.settings_typography_sub,
+        title = "Typography & Fonts",
+        subtitle = "Font family, size, weight & custom .ttf/.otf import",
+        icon = Icons.Rounded.TextFields,
+    ),
     CONNECTORS(
         titleRes = R.string.settings_connectors,
         subtitleRes = R.string.settings_connectors_sub,
@@ -719,7 +726,7 @@ fun SettingsScreen(
             searching -> activeTab to activeScrobbler
             activeScrobbler != null -> SettingsTab.SCROBBLERS to null
             activeTab in connectorSettingsTabs -> SettingsTab.CONNECTORS to null
-            activeTab in listOf(SettingsTab.LYRICS, SettingsTab.NOW_PLAYING, SettingsTab.ACCENT) ->
+            activeTab in listOf(SettingsTab.LYRICS, SettingsTab.NOW_PLAYING, SettingsTab.ACCENT, SettingsTab.TYPOGRAPHY) ->
                 SettingsTab.APPEARANCE to null
             else -> null to null
         }
@@ -1768,9 +1775,13 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.hide_nav_tabs"),
                             ) }
-                            11 -> SkinLocked("appFont", card = false) { AppFontSelectorCard(
-                                currentFont = misc.appFont,
-                                onSelectFont = viewModel::setAppFont,
+                            11 -> SkinLocked("appFont", card = false) { SettingsActionCard(
+                                icon = Icons.Rounded.TextFields,
+                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                title = stringResource(R.string.settings_typography_title),
+                                subtitle = "${misc.appFont.displayName} · ${(misc.fontScale * 100f).roundToInt()}%",
+                                onClick = { activeTab = SettingsTab.TYPOGRAPHY },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.app_font"),
                             ) }
@@ -1884,6 +1895,23 @@ fun SettingsScreen(
                                 onPickMonochrome = { viewModel.setAccentMode(AccentMode.MONOCHROME) },
                                 onSavePreset = viewModel::saveAccentPreset,
                                 onDeletePreset = viewModel::deleteAccentPreset,
+                            ) }
+                        }
+                    }
+
+                    SettingsTab.TYPOGRAPHY -> {
+                        item {
+                            SkinLocked("appFont", card = false) { TypographySettingsPage(
+                                currentFont = misc.appFont,
+                                fontScale = misc.fontScale,
+                                fontWeightLevel = misc.fontWeightLevel,
+                                customFontName = misc.customFontName,
+                                onSelectFont = viewModel::setAppFont,
+                                onFontScaleChange = viewModel::setFontScale,
+                                onFontWeightLevelChange = viewModel::setFontWeightLevel,
+                                onCustomFontImported = viewModel::setCustomFontName,
+                                onCustomFontRemoved = { viewModel.setCustomFontName("") },
+                                onResetTypography = viewModel::resetTypography,
                             ) }
                         }
                     }
@@ -3100,6 +3128,11 @@ fun SettingsScreen(
                         appIcon = theme?.appIcon ?: AppIcon.DEFAULT,
                     )
 
+                    Spacer(Modifier.height(14.dp))
+                    SectionLabel(stringResource(R.string.settings_contact_support_section))
+                    Spacer(Modifier.height(6.dp))
+                    PublisherContactCard()
+
                     Spacer(Modifier.height(10.dp))
 
                     SettingsGroup(rowCount = 3) { index, position ->
@@ -3190,14 +3223,14 @@ fun SettingsScreen(
                         val isForward = (initialTab == null && targetTab != null) ||
                             (initialTab == SettingsTab.CONNECTORS && targetTab in connectorSettingsTabs) ||
                             (initialTab == SettingsTab.SCROBBLERS && targetTab == SettingsTab.SCROBBLERS && initialScrobbler == null && targetScrobbler != null) ||
-                            (initialTab == SettingsTab.APPEARANCE && (targetTab == SettingsTab.LYRICS || targetTab == SettingsTab.NOW_PLAYING || targetTab == SettingsTab.ACCENT))
+                            (initialTab == SettingsTab.APPEARANCE && (targetTab == SettingsTab.LYRICS || targetTab == SettingsTab.NOW_PLAYING || targetTab == SettingsTab.ACCENT || targetTab == SettingsTab.TYPOGRAPHY))
                         val isBack = (initialTab != null && targetTab == null) ||
                             (initialTab in connectorSettingsTabs && targetTab == SettingsTab.CONNECTORS) ||
                             (initialTab == SettingsTab.SCROBBLERS && targetTab == SettingsTab.SCROBBLERS && initialScrobbler != null && targetScrobbler == null) ||
-                            ((initialTab == SettingsTab.LYRICS || initialTab == SettingsTab.NOW_PLAYING || initialTab == SettingsTab.ACCENT) && targetTab == SettingsTab.APPEARANCE)
+                            ((initialTab == SettingsTab.LYRICS || initialTab == SettingsTab.NOW_PLAYING || initialTab == SettingsTab.ACCENT || initialTab == SettingsTab.TYPOGRAPHY) && targetTab == SettingsTab.APPEARANCE)
                         fun tabDepth(tab: SettingsTab?, scrobbler: ScrobblerSettingsPage?): Float = when {
                             tab == null -> 0f
-                            tab == SettingsTab.LYRICS || tab == SettingsTab.NOW_PLAYING || tab == SettingsTab.ACCENT -> 2f
+                            tab == SettingsTab.LYRICS || tab == SettingsTab.NOW_PLAYING || tab == SettingsTab.ACCENT || tab == SettingsTab.TYPOGRAPHY -> 2f
                             tab in connectorSettingsTabs -> 2f
                             tab == SettingsTab.SCROBBLERS && scrobbler != null -> 3f
                             else -> 1f

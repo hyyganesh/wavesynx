@@ -545,7 +545,7 @@
     <string name="dialog_clear_all_text">This removes your credentials, playlists, downloaded songs, and cached data. This can\'t be undone.</string>
     <string name="dialog_clear_all_confirm">Clear Everything</string>
     <string name="dialog_disconnect_yt_title">Disconnect YouTube Music?</string>
-    <string name="dialog_disconnect_yt_text">Playlists already mirrored to your account stay there, but LastWave stops syncing and forgets the connection.</string>
+    <string name="dialog_disconnect_yt_text">Playlists already mirrored to your account stay there, but WAVESYNX stops syncing and forgets the connection.</string>
     <string name="dialog_logout_title">Log out from Last.fm?</string>
     <string name="dialog_logout_text">Your playlists and cached data will be kept.</string>
 
@@ -1703,4 +1703,34 @@
     <string name="takeout_import_notification_channel">History imports</string>
     <string name="takeout_import_notification_title">Importing YouTube Music history</string>
     <string name="takeout_import_notification_progress">%1$d records checked · %2$d new plays saved</string>
+
+    <!-- Contact & Support (Publisher Integration) -->
+    <string name="settings_contact_support_section">Contact &amp; Support</string>
+    <string name="settings_publisher_label">Publisher</string>
+    <string name="settings_publisher_name" translatable="false">SWAG Publishers</string>
+    <string name="settings_publisher_email" translatable="false">swagpublishers@gmail.com</string>
+    <string name="settings_contact_publisher">Contact Publisher</string>
+    <string name="settings_copy_email">Copy Email</string>
+    <string name="toast_email_copied">Email copied: swagpublishers@gmail.com</string>
+    <string name="toast_no_email_app">No email app installed. Email copied: swagpublishers@gmail.com</string>
+
+    <!-- Typography & Font Management -->
+    <string name="settings_typography_title">Typography &amp; Fonts</string>
+    <string name="settings_typography_sub">Font family, size, weight &amp; custom .ttf/.otf import</string>
+    <string name="typography_preview_label">Live Preview</string>
+    <string name="typography_preview_title">Midnight Echoes</string>
+    <string name="typography_preview_artist">WAVESYNX Studio · Lossless Audio</string>
+    <string name="typography_preview_body">Feel every beat. Own your music with crisp typography across every screen, playlist, and lyric line.</string>
+    <string name="typography_font_family">Font Family</string>
+    <string name="typography_font_size">Font Size</string>
+    <string name="typography_font_weight">Font Weight</string>
+    <string name="typography_custom_font">Custom Font (.ttf / .otf)</string>
+    <string name="typography_import_font">Import Custom Font</string>
+    <string name="typography_remove_font">Remove Custom Font</string>
+    <string name="typography_imported_name">Imported: %1$s</string>
+    <string name="typography_no_custom_font">No custom font imported</string>
+    <string name="typography_reset">Reset Typography Settings</string>
+    <string name="typography_reset_done">Typography settings reset to default</string>
+    <string name="typography_import_success">Imported font: %1$s</string>
+    <string name="typography_import_error">Could not import font. Choose a valid .ttf or .otf file.</string>
 </resources>

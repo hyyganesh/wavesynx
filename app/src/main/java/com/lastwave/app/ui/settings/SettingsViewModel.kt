@@ -723,6 +723,10 @@ class SettingsViewModel @Inject constructor(
     fun setUseCustomFont(enabled: Boolean) = launchSettingsAction("update the app font") { settingsPreferences.setUseCustomFont(enabled) }
     fun setAppFont(font: com.lastwave.app.data.local.AppFont) = launchSettingsAction("update the app font") { settingsPreferences.setAppFont(font) }
     fun setUseBoldFont(enabled: Boolean) = launchSettingsAction("update font weight") { settingsPreferences.setUseBoldFont(enabled) }
+    fun setFontScale(scale: Float) = launchSettingsAction("update font size") { settingsPreferences.setFontScale(scale) }
+    fun setFontWeightLevel(level: Int) = launchSettingsAction("update font weight") { settingsPreferences.setFontWeightLevel(level) }
+    fun setCustomFontName(name: String) = launchSettingsAction("save custom font name") { settingsPreferences.setCustomFontName(name) }
+    fun resetTypography() = launchSettingsAction("reset typography settings") { settingsPreferences.resetTypography() }
     fun setCollapsingNavBar(enabled: Boolean) = launchSettingsAction("update nav bar collapse") { settingsPreferences.setCollapsingNavBar(enabled) }
     fun setLegacyTrackMenu(enabled: Boolean) = launchSettingsAction("update classic song menu") { settingsPreferences.setLegacyTrackMenu(enabled) }
     fun setMenuBlur(enabled: Boolean) = launchSettingsAction("update menu blur") { settingsPreferences.setMenuBlur(enabled) }

@@ -54,6 +54,8 @@ data class ThemeUiState(
     val useCustomFont: Boolean = true,
     val appFont: AppFont = AppFont.GOOGLE_SANS_FLEX,
     val useBoldFont: Boolean = false,
+    val fontScale: Float = 1.0f,
+    val fontWeightLevel: Int = 0,
     /** Experimental liquid-glass materials (Settings → Experimental). When
      *  true, container roles in [colorScheme] are semi-translucent and the
      *  chrome surfaces get specular glass dressing. */
@@ -262,7 +264,7 @@ class ThemeRepository @Inject constructor(
         dynamicHex,
         nowPlayingAccent,
         settingsPreferences.settings.distinctUntilChangedBy {
-            listOf(it.dynamicNowPlayingEnabled, it.useCustomFont, it.appFont, it.useBoldFont)
+            listOf(it.dynamicNowPlayingEnabled, it.useCustomFont, it.appFont, it.useBoldFont, it.fontScale, it.fontWeightLevel)
         },
     ) { prefs: ThemePrefs, dynamic: String?, nowPlaying: ArtworkAccent?, misc: MiscSettings ->
         val isAmoled = prefs.amoled
@@ -324,6 +326,8 @@ class ThemeRepository @Inject constructor(
             useCustomFont = misc.useCustomFont,
             appFont = misc.appFont,
             useBoldFont = misc.useBoldFont,
+            fontScale = misc.fontScale,
+            fontWeightLevel = misc.fontWeightLevel,
             iosTheme = prefs.iosTheme,
             performanceMode = prefs.performanceMode,
             liquidGlass = isGlass,

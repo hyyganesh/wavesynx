@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_name">Lettore LastWave</string>
+    <string name="widget_name">Lettore WAVESYNX</string>
     <string name="widget_description">Copertina, dettagli del brano e controlli di riproduzione per ogni app multimediale</string>
     <!-- Wave home-screen widgets -->
-    <string name="wave_widget_strip_name">Striscia LastWave · 3×1–4×1</string>
+    <string name="wave_widget_strip_name">Striscia WAVESYNX · 3×1–4×1</string>
     <string name="wave_widget_strip_description">Lettore a tutta copertina con mi piace, precedente, riproduci, successivo e casuale; ridimensionabile tra 3×1 e 4×1</string>
-    <string name="wave_widget_glass_name">Vetro LastWave · 2×2</string>
+    <string name="wave_widget_glass_name">Vetro WAVESYNX · 2×2</string>
     <string name="wave_widget_glass_description">Lettore quadrato fisso in vetro, con i colori della copertina, avanzamento e controlli</string>
-    <string name="wave_widget_circular_name">LastWave Wave Circular · 2×2</string>
+    <string name="wave_widget_circular_name">WAVESYNX Wave Circular · 2×2</string>
     <string name="wave_widget_circular_description">Copertina circolare fissa con anello a onda e controlli precedente, riproduci e successivo</string>
-    <string name="wave_widget_library_name">Griglia Libreria LastWave</string>
+    <string name="wave_widget_library_name">Griglia Libreria WAVESYNX</string>
     <string name="wave_widget_library_description">In riproduzione, quattro brani recenti e accesso rapido; ridimensionabile tra 3×2 e 4×2</string>
     <string name="wave_widget_recently_played">Ascoltati di recente</string>
     <string name="wave_widget_coming_next">In arrivo</string>
@@ -34,7 +34,7 @@
     <string name="wave_widget_playlist_recent">Recenti</string>
     <string name="wave_widget_playlist_most_played">Più ascoltati</string>
     <string name="wave_widget_preview_title">Corrente Di Mezzanotte</string>
-    <string name="wave_widget_preview_artist">Radio LastWave</string>
+    <string name="wave_widget_preview_artist">Radio WAVESYNX</string>
     <string name="wave_widget_preview_next_one">Afterglow · Lumen</string>
     <string name="wave_widget_preview_next_two">Low Tide · Nocturne</string>
     <string name="wave_widget_preview_next_three">Signal Bloom · Arc</string>
@@ -47,7 +47,7 @@
     <string name="update_available">Aggiornamento disponibile</string>
     <string name="update">Aggiorna</string>
     <string name="dismiss_update">Ignora aggiornamento</string>
-    <string name="update_ready_to_install">LastWave v%1$s è pronto per l\'installazione</string>
+    <string name="update_ready_to_install">WAVESYNX v%1$s è pronto per l\'installazione</string>
     <!-- Settings -->
     <string name="settings">Impostazioni</string>
     <string name="settings_section_language">Lingua</string>
@@ -100,12 +100,12 @@
     <string name="app_icon_default">Predefinita</string>
     <string name="app_icon_default_sub">Electric Lime e Obsidian Teal originali</string>
     <string name="app_icon_desktop">Desktop</string>
-    <string name="app_icon_desktop_sub">Edizione LastWave Desktop Player</string>
+    <string name="app_icon_desktop_sub">Edizione WAVESYNX Desktop Player</string>
     <string name="app_icon_white">Bianco puro</string>
     <string name="app_icon_white_sub">Logo bianco con linee nere</string>
     <string name="app_icon_black">Nero ossidiana</string>
     <string name="app_icon_black_sub">Logo nero con linee bianche</string>
-    <string name="settings_lastwave_theme">Tema signature LastWave</string>
+    <string name="settings_lastwave_theme">Tema signature WAVESYNX</string>
     <string name="settings_lastwave_theme_sub">Palette del logo • Electric Lime e Obsidian Teal</string>
     <string name="settings_amoled">Modalità AMOLED</string>
     <string name="settings_amoled_sub">Sfondo nero puro (solo tema scuro)</string>
@@ -217,7 +217,7 @@
     <string name="settings_keep_lyrics_screen_awake">Tieni lo schermo acceso sui testi</string>
     <string name="settings_keep_lyrics_screen_awake_desc">Impedisce allo schermo di spegnersi mentre guardi i testi</string>
     <string name="settings_stop_on_recents">Ferma la riproduzione se chiudi l\'app</string>
-    <string name="settings_stop_on_recents_on">Togliere LastWave dai Recenti ferma la riproduzione</string>
+    <string name="settings_stop_on_recents_on">Togliere WAVESYNX dai Recenti ferma la riproduzione</string>
     <string name="settings_stop_on_recents_off">La riproduzione continua in background dopo aver lasciato i Recenti</string>
     <string name="settings_pause_on_zero_volume">Pausa riproduzione al volume 0</string>
     <string name="settings_pause_on_zero_volume_desc">Metti in pausa automaticamente la riproduzione quando il volume multimediale raggiunge 0</string>
@@ -252,7 +252,7 @@
     <string name="storage_cache_last_cleared">Ultima pulizia %1$s • %2$s liberati</string>
     <string name="storage_cache_limit">Limite della cache</string>
     <string name="storage_cache_limit_summary">Limite scelto: %1$s • Massimo disponibile: %2$s. Gli elementi in cache più vecchi vengono rimossi se serve; i download sono esclusi.</string>
-    <string name="storage_quality_note">Le copertine usano miniature più piccole con i dati mobili. Se una copertina ad alta risoluzione è già in cache, LastWave la riusa senza scaricarla di nuovo.</string>
+    <string name="storage_quality_note">Le copertine usano miniature più piccole con i dati mobili. Se una copertina ad alta risoluzione è già in cache, WAVESYNX la riusa senza scaricarla di nuovo.</string>
     <string name="storage_clear_cache">Svuota cache</string>
     <string name="storage_clear_cache_title">Svuotare copertine e audio in cache?</string>
     <string name="storage_clear_cache_message">Rimuove le copertine in cache e l\'audio in streaming. La musica scaricata resta sul dispositivo.</string>
@@ -279,7 +279,7 @@
     <string name="settings_check_updates">Cerca aggiornamenti</string>
     <string name="settings_source_code">Codice sorgente</string>
     <string name="settings_desktop_app">Scarica l\'app desktop</string>
-    <string name="about_made_by">Creato dal team LastWave</string>
+    <string name="about_made_by">Creato dal team WAVESYNX</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Annulla</string>
     <string name="common_done">Fine</string>
@@ -482,7 +482,7 @@
     <string name="dialog_clear_all_text">Rimuove credenziali, playlist, brani scaricati e dati in cache. L\'operazione non si può annullare.</string>
     <string name="dialog_clear_all_confirm">Cancella tutto</string>
     <string name="dialog_disconnect_yt_title">Disconnettere YouTube Music?</string>
-    <string name="dialog_disconnect_yt_text">Le playlist già copiate sul tuo account restano lì, ma LastWave smette di sincronizzare e dimentica la connessione.</string>
+    <string name="dialog_disconnect_yt_text">Le playlist già copiate sul tuo account restano lì, ma WAVESYNX smette di sincronizzare e dimentica la connessione.</string>
     <string name="dialog_logout_title">Uscire da Last.fm?</string>
     <string name="dialog_logout_text">Playlist e dati in cache verranno conservati.</string>
     <!-- Settings Search -->
@@ -717,7 +717,7 @@
     <string name="menu_start_mix_short">Avvia un mix</string>
     <string name="menu_audio_details">Dettagli audio</string>
     <string name="menu_cast_short">Trasmetti</string>
-    <string name="settings_jam_title">Marmellata LastWave</string>
+    <string name="settings_jam_title">Marmellata WAVESYNX</string>
     <string name="settings_jam_sub">Ascolto insieme in tempo reale • Crea o entra con un codice</string>
     <!-- Playlists screen -->
     <string name="pl_sort_newest">Più recenti</string>
@@ -988,7 +988,7 @@
     <string name="set_lfm_disc_title">Disconnettere Last.fm?</string>
     <string name="set_lfm_disc_text">Gli scrobble globali si mettono in pausa. Le Statistiche passano alla cronologia locale: non viene eliminato nulla.</string>
     <string name="set_lfm_disc_btn">Disconnetti</string>
-    <string name="set_about_title">LastWave</string>
+    <string name="set_about_title">WAVESYNX</string>
     <string name="set_color_title">Colore personalizzato</string>
     <string name="set_hue">Tonalità</string>
     <string name="set_sat">Saturazione</string>
@@ -997,7 +997,7 @@
     <string name="set_eq_enable">Attiva equalizzatore</string>
     <string name="set_eq_custom">Personalizzato</string>
     <string name="set_yt_channel">Canale YouTube</string>
-    <string name="set_yt_channel_sub">Scegli il canale di cui LastWave usa libreria, mi piace e cronologia</string>
+    <string name="set_yt_channel_sub">Scegli il canale di cui WAVESYNX usa libreria, mi piace e cronologia</string>
     <string name="set_yt_loading">Caricamento canali…</string>
     <string name="set_yt_empty_title">Nessun canale trovato</string>
     <string name="set_yt_empty_sub">Controlla la connessione, poi riprova.</string>
@@ -1035,11 +1035,11 @@
     <string name="set_usb_old">Richiede Android 10 o successivo</string>
     <string name="set_usb_on">usbdevfs diretto verso il DAC • il bit-perfect lo attiva in automatico</string>
     <string name="set_usb_off">Disattivo • serve un DAC USB e il bit-perfect (o questo interruttore)</string>
-    <string name="set_yt_hist_on">Attivo • i brani ascoltati in LastWave, anche lossless e download, compaiono nella cronologia di YouTube Music</string>
-    <string name="set_yt_hist_off">Disattivo • gli ascolti in LastWave restano fuori dalla cronologia di YouTube Music</string>
+    <string name="set_yt_hist_on">Attivo • i brani ascoltati in WAVESYNX, anche lossless e download, compaiono nella cronologia di YouTube Music</string>
+    <string name="set_yt_hist_off">Disattivo • gli ascolti in WAVESYNX restano fuori dalla cronologia di YouTube Music</string>
     <string name="set_discord_title">Discord Rich Presence</string>
     <string name="set_discord_on">Attivo • brano, qualità e copertina compaiono sul profilo Discord</string>
-    <string name="set_discord_off">Disattivo • LastWave non compare sul profilo Discord</string>
+    <string name="set_discord_off">Disattivo • WAVESYNX non compare sul profilo Discord</string>
     <string name="set_discord_paused_title">Mostra In Pausa</string>
     <string name="set_discord_paused_on">Su • una carta in pausa rimane fino a 10 minuti</string>
     <string name="set_discord_paused_off">Off • la carta cancella non appena si mette in pausa</string>
@@ -1068,9 +1068,9 @@
     <string name="toast_sync_fail">Sincronizzazione playlist non riuscita: %1$s</string>
     <string name="toast_synced">Sincronizzate %1$d playlist dal JSON locale</string>
     <string name="toast_restored">Ripristinate %1$d playlist%2$s</string>
-    <string name="toast_newer_backup">Questo backup è stato creato con una versione più recente di LastWave</string>
-    <string name="toast_not_backup">Questo file non sembra un backup di LastWave</string>
-    <string name="toast_not_json">Questo non è un backup di LastWave né un JSON di playlist</string>
+    <string name="toast_newer_backup">Questo backup è stato creato con una versione più recente di WAVESYNX</string>
+    <string name="toast_not_backup">Questo file non sembra un backup di WAVESYNX</string>
+    <string name="toast_not_json">Questo non è un backup di WAVESYNX né un JSON di playlist</string>
     <string name="toast_empty_file">Il file selezionato è vuoto o illeggibile</string>
     <string name="toast_restore_fail">Ripristino non riuscito: %1$s</string>
     <string name="toast_restore_read">Errore di lettura del ripristino: %1$s</string>
@@ -1299,7 +1299,7 @@
     <string name="lyshare_mode_lyrics">Testi</string>
     <string name="lyshare_action_share">Condividi</string>
     <string name="lyshare_action_save">Salva</string>
-    <string name="lyshare_saved_to_gallery">Salvato in Pictures/LastWave</string>
+    <string name="lyshare_saved_to_gallery">Salvato in Pictures/WAVESYNX</string>
     <string name="lyshare_save_failed">Impossibile salvare l\'immagine</string>
     <string name="lyshare_share_failed">Impossibile condividere l\'immagine</string>
     <string name="lyshare_button_cd">Condividi testi</string>
@@ -1314,7 +1314,7 @@
     <string name="lyshare_color_white">Bianco</string>
     <string name="lyshare_color_black">Nero</string>
     <string name="lyshare_color_accent">Accento</string>
-    <string name="lyshare_color_brand">Lime LastWave</string>
+    <string name="lyshare_color_brand">Lime WAVESYNX</string>
     <string name="lyshare_accessibility_line_selected">Selezionata, riga %1$d di %2$d</string>
     <string name="lyshare_accessibility_line_unselected">Riga %1$d di %2$d</string>
     <!-- Remaining screen strings -->
@@ -1435,8 +1435,8 @@
     <string name="autoeq_gain_label">Guadagno (dB)</string>
     <string name="autoeq_q_label">Q</string>
     <string name="signal_label_autoeq">AutoEQ</string>
-    <string name="signal_detail_autoeq">Correzione applicata da LastWave (modifica i campioni, il mixer di Android resta escluso)</string>
-    <string name="signal_verdict_direct_eq">Mixer di Android escluso. LastWave applica la correzione AutoEQ, poi i campioni vanno direttamente all\'HAL.</string>
+    <string name="signal_detail_autoeq">Correzione applicata da WAVESYNX (modifica i campioni, il mixer di Android resta escluso)</string>
+    <string name="signal_verdict_direct_eq">Mixer di Android escluso. WAVESYNX applica la correzione AutoEQ, poi i campioni vanno direttamente all\'HAL.</string>
     <string name="signal_direct_eq">DIRETTA + EQ</string>
     <!-- Recommendations -->
     <string name="settings_section_recommendations">Consigli</string>
@@ -1461,7 +1461,7 @@
     <string name="recognize_identifying">Identificazione…</string>
     <string name="recognize_cancel">Annulla</string>
     <string name="recognize_close">Chiudi</string>
-    <string name="recognize_search">Cerca in LastWave</string>
+    <string name="recognize_search">Cerca in WAVESYNX</string>
     <string name="recognize_error_playback">Questo brano non può essere aperto. Controlla la tua connessione e riprova.</string>
     <string name="recognize_retry">Riprova</string>
     <string name="recognize_open_settings">Apri impostazioni</string>
@@ -1476,7 +1476,7 @@
     <string name="settings_crash_reporting">Segnalazione crash</string>
     <string name="settings_crash_reporting_sub">Invia crash e segnalazioni di errore a Sentry per aiutare a correggere i bug</string>
 
-    <string name="wave_widget_lyrics_name">LastWave Karaoke</string>
+    <string name="wave_widget_lyrics_name">WAVESYNX Karaoke</string>
     <string name="wave_widget_lyrics_description">Testi che si illuminano parola per parola accanto alla copertina; toccali per i controlli di riproduzione</string>
     <string name="wave_widget_lyrics_preview_now">Ogni luce canta adesso</string>
     <string name="wave_widget_lyrics_preview_next">E la città canticchia</string>
@@ -1533,7 +1533,7 @@
     <string name="lyshare_clip_title">Clip karaoke</string>
     <string name="lyshare_clip_sound">%1$s con audio</string>
     <string name="lyshare_clip_silent">%1$s, le GIF non hanno audio</string>
-    <string name="lyshare_saved_to_movies">Salvato in Movies/LastWave</string>
+    <string name="lyshare_saved_to_movies">Salvato in Movies/WAVESYNX</string>
     <string name="lyshare_clip_failed">Impossibile creare la clip. Riprova, oppure scegli un altro sfondo.</string>
     <string name="lyshare_making">%1$d%% · tocca per fermare</string>
     <string name="lyshare_format_video">Video</string>
@@ -1587,7 +1587,7 @@
     <string name="lyshare_size">Dimensione</string>
     <string name="lyshare_show_cover">Copertina</string>
     <string name="lyshare_show_title">Brano e artista</string>
-    <string name="lyshare_show_logo">Logo LastWave</string>
+    <string name="lyshare_show_logo">Logo WAVESYNX</string>
     <string name="lyshare_classic_note">Le schede Brano e Testi cambiano solo il colore. Scegli un altro stile per altre opzioni.</string>
     <string name="lyshare_line_timed_note">Questi testi sono sincronizzati per riga, quindi ogni riga si illumina per intero.</string>
     <string name="player_best_part">Parte migliore</string>

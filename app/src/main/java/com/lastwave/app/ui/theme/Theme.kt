@@ -116,9 +116,10 @@ private fun SkinnedTheme(themeState: ThemeUiState, skin: Skin?, scheme: SkinnedS
     val cardOutline = remember(outline, scheme) { if (outline > 0f) BorderStroke(outline.dp, scheme.colors.outline) else null }
     val skinFont = rememberSkinFont(skin, skin?.theme?.font)
     val family = skinFont ?: if (themeState.appFont == AppFont.LOCAL) LocalFontFile.family() else null
-    val type = remember(themeState.appFont, themeState.useBoldFont, family) {
-        val base = appTypography(themeState.appFont, themeState.useBoldFont)
-        family?.let(base::withFontFamily) ?: base
+    val type = remember(themeState.appFont, themeState.useBoldFont, themeState.fontScale, themeState.fontWeightLevel, family) {
+        val base = appTypography(themeState.appFont, themeState.useBoldFont || themeState.fontWeightLevel >= 3)
+        val withFamily = family?.let(base::withFontFamily) ?: base
+        withFamily.withTypographyPreferences(themeState.fontScale, themeState.fontWeightLevel)
     }
     val cornerFactor = skin?.theme?.cornerFactor() ?: 1f
     MaterialExpressiveTheme(

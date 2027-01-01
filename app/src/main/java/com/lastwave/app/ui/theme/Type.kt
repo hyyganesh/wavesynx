@@ -389,10 +389,16 @@ private fun customFontFamily(font: AppFont, boost: Float): FontFamily {
                 AppFont.RALEWAY -> RalewayAppFamily
                 AppFont.PLAYFAIR_DISPLAY -> PlayfairDisplayAppFamily
                 AppFont.SPACE_MONO -> SpaceMonoAppFamily
+                AppFont.SERIF -> FontFamily.Serif
+                AppFont.MONOSPACE -> FontFamily.Monospace
+                AppFont.CURSIVE -> FontFamily.Cursive
+                AppFont.CHILLAX -> buildVariableFamily(VariableFontSpec(R.font.lastwave_rounded, 300, 800), boost)
                 AppFont.SYSTEM -> FontFamily.Default
+                AppFont.GOOGLE_SANS,
+                AppFont.SANS_FLEX,
                 AppFont.GOOGLE_SANS_FLEX -> gsFlex(
                     weight = (450f + boost).coerceAtMost(1000f),
-                    round = 55f,
+                    round = if (font == AppFont.GOOGLE_SANS) 20f else 55f,
                     opticalSize = 16f,
                 )
                 else -> VariableSpecs[font]?.let { buildVariableFamily(it, boost) } ?: FontFamily.Default
@@ -405,7 +411,13 @@ private fun customFontFamily(font: AppFont, boost: Float): FontFamily {
 fun appFontPreviewFamily(font: AppFont): FontFamily = synchronized(previewFamilyCache) {
     previewFamilyCache.getOrPut(font) {
         when (font) {
-                AppFont.GOOGLE_SANS_FLEX -> gsFlex(weight = 500f, round = 55f, opticalSize = 16f)
+            AppFont.GOOGLE_SANS_FLEX,
+            AppFont.SANS_FLEX -> gsFlex(weight = 500f, round = 55f, opticalSize = 16f)
+            AppFont.GOOGLE_SANS -> gsFlex(weight = 500f, round = 20f, opticalSize = 16f)
+            AppFont.CHILLAX -> buildVariableFamily(VariableFontSpec(R.font.lastwave_rounded, 400, 700), 0f)
+            AppFont.SERIF -> FontFamily.Serif
+            AppFont.MONOSPACE -> FontFamily.Monospace
+            AppFont.CURSIVE -> FontFamily.Cursive
             AppFont.SYSTEM -> FontFamily.Default
             AppFont.RALEWAY -> RalewayAppFamily
             AppFont.PLAYFAIR_DISPLAY -> PlayfairDisplayAppFamily
@@ -457,4 +469,41 @@ fun appTypography(font: AppFont, bold: Boolean): Typography = when (font) {
     else -> synchronized(typographyCache) {
         typographyCache.getOrPut(font to bold) { customTypography(font, bold) }
     }
+}
+
+/** Applies global font-size scaling and weight level across all Material 3 typography roles. */
+fun Typography.withTypographyPreferences(fontScale: Float, weightLevel: Int): Typography {
+    if (fontScale == 1.0f && weightLevel == 0) return this
+    val targetWeight: FontWeight? = when (weightLevel) {
+        1 -> FontWeight.Medium
+        2 -> FontWeight.SemiBold
+        3 -> FontWeight.Bold
+        else -> null
+    }
+    fun TextStyle.tune(): TextStyle {
+        val scaledSize = if (fontScale != 1.0f && fontSize.isSp) fontSize * fontScale else fontSize
+        val scaledLine = if (fontScale != 1.0f && lineHeight.isSp) lineHeight * fontScale else lineHeight
+        val adjustedWeight = if (targetWeight != null) {
+            val baseW = fontWeight?.weight ?: 400
+            if (targetWeight.weight > baseW) targetWeight else fontWeight
+        } else fontWeight
+        return copy(fontSize = scaledSize, lineHeight = scaledLine, fontWeight = adjustedWeight)
+    }
+    return copy(
+        displayLarge = displayLarge.tune(),
+        displayMedium = displayMedium.tune(),
+        displaySmall = displaySmall.tune(),
+        headlineLarge = headlineLarge.tune(),
+        headlineMedium = headlineMedium.tune(),
+        headlineSmall = headlineSmall.tune(),
+        titleLarge = titleLarge.tune(),
+        titleMedium = titleMedium.tune(),
+        titleSmall = titleSmall.tune(),
+        bodyLarge = bodyLarge.tune(),
+        bodyMedium = bodyMedium.tune(),
+        bodySmall = bodySmall.tune(),
+        labelLarge = labelLarge.tune(),
+        labelMedium = labelMedium.tune(),
+        labelSmall = labelSmall.tune(),
+    )
 }

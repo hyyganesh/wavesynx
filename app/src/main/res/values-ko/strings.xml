@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_name">LastWave 플레이어</string>
+    <string name="widget_name">WAVESYNX 플레이어</string>
     <string name="widget_description">모든 미디어 앱의 앨범아트, 곡 정보 및 재생 컨트롤</string>
     <!-- Wave home-screen widgets -->
-    <string name="wave_widget_strip_name">LastWave 스트립 · 3×1–4×1</string>
+    <string name="wave_widget_strip_name">WAVESYNX 스트립 · 3×1–4×1</string>
     <string name="wave_widget_strip_description">좋아요, 이전, 재생, 다음, 셔플 버튼이 있는 전체 커버 플레이어 (3×1~4×1 크기 조절 가능)</string>
-    <string name="wave_widget_glass_name">LastWave 글래스 · 2×2</string>
+    <string name="wave_widget_glass_name">WAVESYNX 글래스 · 2×2</string>
     <string name="wave_widget_glass_description">커버 색상, 재생 진행률, 재생 컨트롤이 포함된 고정 정사각형 글래스 플레이어</string>
-    <string name="wave_widget_circular_name">LastWave 웨이브 원형 · 2×2</string>
+    <string name="wave_widget_circular_name">WAVESYNX 웨이브 원형 · 2×2</string>
     <string name="wave_widget_circular_description">웨이브 링과 이전, 재생, 다음 컨트롤이 포함된 고정 원형 커버</string>
-    <string name="wave_widget_library_name">LastWave 라이브러리 그리드</string>
+    <string name="wave_widget_library_name">WAVESYNX 라이브러리 그리드</string>
     <string name="wave_widget_library_description">현재 재생 중, 최근 트랙 4곡 및 빠른 액세스 (3×2~4×2 크기 조절 가능)</string>
     <string name="wave_widget_recently_played">최근 재생한 항목</string>
     <string name="wave_widget_coming_next">다음 재생</string>
@@ -34,7 +34,7 @@
     <string name="wave_widget_playlist_recent">최근 재생</string>
     <string name="wave_widget_playlist_most_played">최다 재생</string>
     <string name="wave_widget_preview_title">Midnight Current</string>
-    <string name="wave_widget_preview_artist">LastWave 라디오</string>
+    <string name="wave_widget_preview_artist">WAVESYNX 라디오</string>
     <string name="wave_widget_preview_next_one">Afterglow &#183; Lumen</string>
     <string name="wave_widget_preview_next_two">Low Tide &#183; Nocturne</string>
     <string name="wave_widget_preview_next_three">Signal Bloom &#183; Arc</string>
@@ -47,7 +47,7 @@
     <string name="update_available">업데이트 있음</string>
     <string name="update">업데이트</string>
     <string name="dismiss_update">업데이트 닫기</string>
-    <string name="update_ready_to_install">LastWave v%1$s를 설치할 수 있습니다</string>
+    <string name="update_ready_to_install">WAVESYNX v%1$s를 설치할 수 있습니다</string>
     <!-- Settings -->
     <string name="settings">설정</string>
     <string name="settings_section_language">언어</string>
@@ -100,12 +100,12 @@
     <string name="app_icon_default">기본</string>
     <string name="app_icon_default_sub">오리지널 일렉트릭 라임 &amp; 옵시디언 틸</string>
     <string name="app_icon_desktop">데스크톱</string>
-    <string name="app_icon_desktop_sub">LastWave 데스크톱 플레이어 에디션</string>
+    <string name="app_icon_desktop_sub">WAVESYNX 데스크톱 플레이어 에디션</string>
     <string name="app_icon_white">퓨어 화이트</string>
     <string name="app_icon_white_sub">검은색 스트립 라인이 있는 흰색 로고</string>
     <string name="app_icon_black">옵시디언 블랙</string>
     <string name="app_icon_black_sub">흰색 스트립 라인이 있는 검은색 로고</string>
-    <string name="settings_lastwave_theme">LastWave 시그니처 테마</string>
+    <string name="settings_lastwave_theme">WAVESYNX 시그니처 테마</string>
     <string name="settings_lastwave_theme_sub">전용 로고 팔레트 • 일렉트릭 라임 &amp; 옵시디언 틸</string>
     <string name="settings_amoled">AMOLED 모드</string>
     <string name="settings_amoled_sub">순수 검은 배경</string>
@@ -279,7 +279,7 @@
     <string name="settings_check_updates">업데이트 확인</string>
     <string name="settings_source_code">소스 코드</string>
     <string name="settings_desktop_app">데스크톱 앱 다운로드</string>
-    <string name="about_made_by">LastWave 팀 제작</string>
+    <string name="about_made_by">WAVESYNX 팀 제작</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">취소</string>
     <string name="common_done">완료</string>
@@ -716,7 +716,7 @@
     <string name="menu_start_mix_short">믹스 시작</string>
     <string name="menu_audio_details">오디오 세부 정보</string>
     <string name="menu_cast_short">전송</string>
-    <string name="settings_jam_title">LastWave Jam</string>
+    <string name="settings_jam_title">WAVESYNX Jam</string>
     <string name="settings_jam_sub">실시간으로 함께 듣기 \u2022 코드로 호스트하거나 참여하기</string>
     <!-- Playlists screen -->
     <string name="pl_sort_newest">최신순</string>
@@ -987,7 +987,7 @@
     <string name="set_lfm_disc_title">Last.fm을 연결 해제하시겠습니까?</string>
     <string name="set_lfm_disc_text">전역 스크롤이 일시 중지됩니다. 통계가 로컬 청취 기록으로 전환되며 아무것도 삭제되지 않습니다.</string>
     <string name="set_lfm_disc_btn">연결 끊기</string>
-    <string name="set_about_title">LastWave</string>
+    <string name="set_about_title">WAVESYNX</string>
     <string name="set_color_title">사용자 정의 색상</string>
     <string name="set_hue">색조</string>
     <string name="set_sat">채도</string>
@@ -1068,8 +1068,8 @@
     <string name="toast_synced">로컬 JSON에서 동기화된 %1$d 재생 목록</string>
     <string name="toast_restored">%1$d 재생목록%2$s을(를) 복원했습니다.</string>
     <string name="toast_newer_backup">이 백업은 LastWave의 최신 버전으로 만들어졌습니다.</string>
-    <string name="toast_not_backup">해당 파일은 LastWave 백업처럼 보이지 않습니다</string>
-    <string name="toast_not_json">LastWave 백업 또는 재생목록 JSON이 아닙니다.</string>
+    <string name="toast_not_backup">해당 파일은 WAVESYNX 백업처럼 보이지 않습니다</string>
+    <string name="toast_not_json">WAVESYNX 백업 또는 재생목록 JSON이 아닙니다.</string>
     <string name="toast_empty_file">선택한 파일이 비어 있거나 읽을 수 없습니다.</string>
     <string name="toast_restore_fail">복원 실패: %1$s</string>
     <string name="toast_restore_read">복원 읽기 오류: %1$s</string>

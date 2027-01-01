@@ -720,6 +720,120 @@ internal fun openTelegramChannel(context: android.content.Context, handleOrUrl: 
         startActivitySafely(context, webIntent)
 }
 
+@Composable
+internal fun PublisherContactCard(
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val publisherName = stringResource(R.string.settings_publisher_name)
+    val publisherEmail = stringResource(R.string.settings_publisher_email)
+
+    fun copyEmail(toastMessage: String) {
+        val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+        clipboard?.setPrimaryClip(android.content.ClipData.newPlainText("WAVESYNX Publisher Email", publisherEmail))
+        android.widget.Toast.makeText(context, toastMessage, android.widget.Toast.LENGTH_SHORT).show()
+    }
+
+    fun launchEmailIntent() {
+        val mailUri = Uri.parse("mailto:$publisherEmail?subject=${Uri.encode("WAVESYNX Support")}")
+        val emailIntent = Intent(Intent.ACTION_SENDTO, mailUri)
+        if (!startActivitySafely(context, emailIntent)) {
+            copyEmail(context.getString(R.string.toast_no_email_app))
+        }
+    }
+
+    SkinCard(
+        shape = CardOuterShape,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 18.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.Send,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.settings_publisher_label),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        text = publisherName,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+
+            Text(
+                text = publisherEmail,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .clip(SkinCornerShape(8.dp))
+                    .clickable { launchEmailIntent() }
+                    .padding(vertical = 4.dp),
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Button(
+                    onClick = { launchEmailIntent() },
+                    modifier = Modifier.weight(1f),
+                    shape = ExpressivePillShape,
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.Send,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = stringResource(R.string.settings_contact_publisher),
+                        maxLines = 1,
+                    )
+                }
+                OutlinedButton(
+                    onClick = { copyEmail(context.getString(R.string.toast_email_copied)) },
+                    modifier = Modifier.weight(1f),
+                    shape = ExpressivePillShape,
+                ) {
+                    Text(
+                        text = stringResource(R.string.settings_copy_email),
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
+    }
+}
+
 /** OEM Settings/browser components are optional and occasionally broken on
  * custom ROMs. Never let an external activity failure escape a click event. */
 internal fun startActivitySafely(context: android.content.Context, intent: Intent): Boolean {
