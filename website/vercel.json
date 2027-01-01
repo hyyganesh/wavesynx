@@ -1,5 +1,5 @@
 {
-  "framework": "nextjs",
+  "framework": "vite",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
@@ -8,6 +8,9 @@
       "destination": "https://github.com/hyyganesh/wavesynx/releases/download/v6.2.0-wavesynx/WAVESYNX-v6.2.0-release.apk",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {

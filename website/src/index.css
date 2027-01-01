@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  --midnight: #070b18;
+  --deep-blue: #101b38;
+  --electric-blue: #367bff;
+  --silver: #c7d0df;
+  --white: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #070b18;
+  color: #ffffff;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 15% 0%, rgba(54, 123, 255, 0.16), transparent 44%),
+    radial-gradient(circle at 85% 22%, rgba(16, 27, 56, 0.7), transparent 48%),
+    #070b18;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(16, 27, 56, 0.72), rgba(7, 11, 24, 0.76));
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(199, 208, 223, 0.18);
+  box-shadow: 0 24px 60px rgba(3, 6, 16, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.silver-heading {
+  background: linear-gradient(135deg, #ffffff 0%, #c7d0df 55%, #367bff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
