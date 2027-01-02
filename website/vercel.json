@@ -5,7 +5,7 @@
   "redirects": [
     {
       "source": "/downloads/wavesynx.apk",
-      "destination": "https://github.com/hyyganesh/wavesynx/releases/download/v6.2.0-wavesynx/WAVESYNX-v6.2.0-release.apk",
+      "destination": "https://github.com/hyyganesh/wavesynx/releases/download/v6.3.0-wavesynx/WAVESYNX-v6.3.0-release.apk",
       "permanent": false
     }
   ],

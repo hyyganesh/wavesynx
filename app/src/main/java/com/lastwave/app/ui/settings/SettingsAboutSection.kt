@@ -623,10 +623,12 @@ internal fun AboutCard(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    painter = painterResource(appIcon.logoRes),
+                    painter = painterResource(
+                        if (appIcon == AppIcon.DEFAULT) R.drawable.ic_launcher_vinyl else appIcon.logoRes
+                    ),
                     contentDescription = stringResource(R.string.app_name),
                     tint = Color.Unspecified,
-                    modifier = Modifier.size(72.dp),
+                    modifier = Modifier.size(72.dp).clip(SkinCornerShape(16.dp)),
                 )
             }
             Spacer(Modifier.height(14.dp))

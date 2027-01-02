@@ -5,7 +5,7 @@
     <color name="splash_background">#FF061326</color>
 
     <!-- WAVESYNX app icon palette: Midnight Navy & Deep Blue with Ice Blue & Silver wave accents. -->
-    <color name="ic_launcher_background">#FF061326</color>
+    <color name="ic_launcher_background">#FFF3F4F6</color>
     <color name="splash_logo_foreground">#FF5CA9FF</color>
     <color name="ic_launcher_background_desktop">#FF091A31</color>
     <color name="ic_launcher_background_white">#FFFFFFFF</color>
