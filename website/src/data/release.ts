@@ -1,9 +1,9 @@
 export const RELEASE_CONFIG = {
   brand: "WAVESYNX",
   tagline: "Your Music. Your World. Your Wave.",
-  version: "6.3.0",
-  buildNumber: 49,
-  apkFileName: "WAVESYNX-v6.3.0-release.apk",
+  version: "6.3.2",
+  buildNumber: 51,
+  apkFileName: "LastWave-vv6.3.2-wavesynx-universal.apk",
   downloadUrl: "/downloads/wavesynx.apk",
   apkSize: "54.9 MB",
   androidCompatibility: "Android 10+ (API 29+)",
