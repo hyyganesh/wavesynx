@@ -85,8 +85,8 @@ internal fun WavesynxThreePartDock(
     modifier: Modifier = Modifier,
 ) {
     val isDark = LocalIsDarkTheme.current
-    val activeBlue = MaterialTheme.colorScheme.primary
-    val inactiveIconTint = if (isDark) Color.White.copy(alpha = 0.88f) else Color(0xFF1F2937).copy(alpha = 0.72f)
+    val activeTint = if (isDark) Color.White else Color.Black
+    val inactiveIconTint = if (isDark) Color(0xFFD8D8D8).copy(alpha = 0.72f) else Color(0xFF888888)
 
     // Dock A is wider than Dock B and morphs smoothly with spring physics.
     val centerWidth by animateDpAsState(
@@ -111,7 +111,7 @@ internal fun WavesynxThreePartDock(
             icon = Icons.Rounded.Home,
             contentDescription = stringResource(R.string.nav_feed),
             selected = selectedTab == MainTab.FEED,
-            activeTint = activeBlue,
+            activeTint = activeTint,
             inactiveTint = inactiveIconTint,
             backdrop = backdrop,
             onClick = onSelectHome,
@@ -150,9 +150,9 @@ internal fun WavesynxThreePartDock(
                     modifier = Modifier
                         .align(Alignment.Center)
                         .graphicsLayer { translationX = indicatorSlotOffset.toPx() }
-                        .size(42.dp)
+                        .size(44.dp)
                         .clip(CircleShape)
-                        .background(activeBlue.copy(alpha = 0.16f)),
+                        .background(activeTint.copy(alpha = 0.14f)),
                 )
             }
             AnimatedContent(
@@ -177,21 +177,21 @@ internal fun WavesynxThreePartDock(
                             icon = Icons.AutoMirrored.Rounded.PlaylistPlay,
                             contentDescription = stringResource(R.string.nav_playlists),
                             selected = selectedTab == MainTab.PLAYLISTS,
-                            activeTint = activeBlue,
+                            activeTint = activeTint,
                             inactiveTint = inactiveIconTint,
                             onClick = onSelectLibrary,
                         )
                         DockCreatePillButton(
                             icon = Icons.Rounded.Add,
                             contentDescription = stringResource(R.string.nav_create),
-                            tint = Color(0xFF0A1428),
+                            tint = Color.Black,
                             onClick = onOpenCreate,
                         )
                         DockCapsuleIconButton(
                             icon = Icons.Rounded.Diamond,
                             contentDescription = stringResource(R.string.nav_premium),
                             selected = false,
-                            activeTint = activeBlue,
+                            activeTint = activeTint,
                             inactiveTint = inactiveIconTint,
                             onClick = onOpenPremium,
                         )
@@ -201,21 +201,21 @@ internal fun WavesynxThreePartDock(
                             icon = Icons.Rounded.Layers,
                             contentDescription = stringResource(R.string.nav_playlists),
                             selected = selectedTab == MainTab.PLAYLISTS,
-                            activeTint = activeBlue,
+                            activeTint = activeTint,
                             inactiveTint = inactiveIconTint,
                             onClick = onSelectLibrary,
                         )
                         DockCreatePillButton(
                             icon = Icons.Rounded.AutoAwesome,
                             contentDescription = stringResource(R.string.nav_create),
-                            tint = activeBlue,
+                            tint = Color.Black,
                             onClick = onOpenCreate,
                         )
                         DockCapsuleIconButton(
                             icon = Icons.Rounded.Album,
                             contentDescription = stringResource(R.string.nav_now_playing),
                             selected = hasActiveTrack,
-                            activeTint = activeBlue,
+                            activeTint = activeTint,
                             inactiveTint = inactiveIconTint,
                             onClick = onOpenNowPlaying,
                         )
@@ -229,7 +229,7 @@ internal fun WavesynxThreePartDock(
             icon = Icons.Rounded.Search,
             contentDescription = stringResource(R.string.nav_search),
             selected = selectedTab == MainTab.STATS,
-            activeTint = activeBlue,
+            activeTint = activeTint,
             inactiveTint = inactiveIconTint,
             backdrop = backdrop,
             onClick = onSelectSearch,
@@ -322,7 +322,7 @@ private fun DockCapsuleIconButton(
 
     Box(
         modifier = Modifier
-            .size(42.dp)
+            .size(48.dp)
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale

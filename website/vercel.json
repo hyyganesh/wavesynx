@@ -5,7 +5,7 @@
   "redirects": [
     {
       "source": "/downloads/wavesynx.apk",
-      "destination": "https://github.com/hyyganesh/wavesynx/releases/download/v6.3.2-wavesynx/LastWave-vv6.3.2-wavesynx-universal.apk",
+      "destination": "https://github.com/hyyganesh/wavesynx/releases/download/v6.4.0-wavesynx/LastWave-vv6.4.0-wavesynx-universal.apk",
       "permanent": false
     }
   ],

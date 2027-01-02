@@ -107,8 +107,7 @@ class LaunchGateViewModel @Inject constructor(
         ) { authState, session, guestMode, ytConnection, hasAddon ->
             when {
                 !session.isLoaded || authState is AuthState.Unknown -> GateTarget.Loading
-                authState is AuthState.SignedIn || guestMode || ytConnection.isConnected || hasAddon -> GateTarget.MainShell
-                else -> GateTarget.Login
+                else -> GateTarget.MainShell
             }
         }.stateIn(
             scope = viewModelScope,
@@ -515,9 +514,7 @@ private fun KeptSettings(
                                 navController.previousBackStackEntry != null) navController.popBackStack()
                         },
                         onLoggedOut = {
-                            navController.navigate(Screen.Login.route) {
-                                popUpTo(Screen.MainShell.route) { inclusive = true }
-                            }
+                            navController.popBackStack(Screen.MainShell.route, inclusive = false)
                         },
                         onOpenDownloads = { navController.navigate(Screen.Downloads.route) },
                         onOpenStorage = { navController.navigate(Screen.Storage.route) },
@@ -633,10 +630,8 @@ private fun RootNavHost(
 
             LaunchedEffect(gateTarget) {
                 when (gateTarget) {
-                    LaunchGateViewModel.GateTarget.MainShell -> navController.navigate(Screen.MainShell.route) {
-                        popUpTo(Screen.Splash.route) { inclusive = true }
-                    }
-                    LaunchGateViewModel.GateTarget.Login -> navController.navigate(Screen.Login.route) {
+                    LaunchGateViewModel.GateTarget.MainShell,
+                    LaunchGateViewModel.GateTarget.Login -> navController.navigate(Screen.MainShell.route) {
                         popUpTo(Screen.Splash.route) { inclusive = true }
                     }
                     LaunchGateViewModel.GateTarget.Loading -> Unit // keep waiting

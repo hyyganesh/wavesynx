@@ -40,7 +40,7 @@
     <string name="wave_widget_playlist_liked">Liked</string>
     <string name="wave_widget_playlist_recent">Recent</string>
     <string name="wave_widget_playlist_most_played">Most played</string>
-    <string name="wave_widget_preview_title">Midnight Current</string>
+    <string name="wave_widget_preview_title">Obsidian Echoes</string>
     <string name="wave_widget_preview_artist">WAVESYNX Radio</string>
     <string name="wave_widget_preview_next_one">Afterglow &#183; Lumen</string>
     <string name="wave_widget_preview_next_two">Low Tide &#183; Nocturne</string>
@@ -131,7 +131,7 @@
     <string name="settings_ios_theme">iOS theme</string>
     <string name="settings_ios_theme_sub">Glass switches and grouped controls</string>
     <string name="settings_lastwave_theme">WAVESYNX Signature Theme</string>
-    <string name="settings_lastwave_theme_sub">Midnight Blue, Silver &amp; Electric Blue Glassmorphism</string>
+    <string name="settings_lastwave_theme_sub">Pure Black, White &amp; Silver Liquid Glass</string>
     <string name="settings_amoled">AMOLED Mode</string>
     <string name="settings_amoled_sub">Pure black background (Dark mode only)</string>
     <string name="settings_legacy_colors">Use legacy colours</string>
